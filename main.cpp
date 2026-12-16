@@ -19,6 +19,17 @@ void addBook() {
 
     cout << "\nEnter Book ID: ";
     cin >> b.id;
+    if (b.id <= 0) {
+      cout << "Invalid ID! ID must be positive.\n";
+      return;
+  }
+  
+  for (const Book& existing : books) {
+      if (existing.id == b.id) {
+          cout << "Book ID already exists!\n";
+          return;
+      }
+  }
 
     cin.ignore();
 
@@ -53,28 +64,28 @@ void displayBooks() {
     }
 }
 
-<<<<<<< HEAD
 // Function to search book by ID
 void searchBook() {
-  int searchID;
+    int id;
 
-  cout << "\nEnter Book ID to Search: ";
-  cin >> searchID;
+    cout << "\nEnter Book ID to search: ";
+    cin >> id;
 
-  for (const Book& b : books) {
-      if (b.id == searchID) {
-          cout << "\n===== BOOK FOUND =====\n";
-          cout << "ID: " << b.id << endl;
-          cout << "Title: " << b.title << endl;
-          cout << "Author: " << b.author << endl;
-          cout << "Availability: "
-               << (b.available ? "Available" : "Issued") << endl;
-          return;
-      }
-  }
+    for (const Book& b : books) {
+        if (b.id == id) {
+            cout << "\n===== BOOK FOUND =====\n";
+            cout << "ID: " << b.id << endl;
+            cout << "Title: " << b.title << endl;
+            cout << "Author: " << b.author << endl;
+            cout << "Availability: "
+                 << (b.available ? "Available" : "Issued") << endl;
+            return;
+        }
+    }
 
-  cout << "\nBook not found!\n";
-=======
+    cout << "\nBook not found!\n";
+}
+
 // Function to issue a book
 void issueBook() {
     int id;
@@ -117,7 +128,6 @@ void returnBook() {
     }
 
     cout << "Book not found!\n";
->>>>>>> feature/issue-return
 }
 
 // Main function
@@ -125,15 +135,12 @@ int main() {
     int choice;
 
     do {
-        cout << "\n===== LIBRARY MANAGER - ISSUE RETURN =====\n";
+        cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
-<<<<<<< HEAD
         cout << "3. Search Book by ID\n";
-=======
-        cout << "3. Issue Book\n";
-        cout << "4. Return Book\n";
->>>>>>> feature/issue-return
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
         cout << "0. Exit\n";
 
         cout << "\nEnter Choice: ";
@@ -149,15 +156,15 @@ int main() {
                 break;
 
             case 3:
-<<<<<<< HEAD
                 searchBook();
-=======
-                issueBook();
                 break;
 
             case 4:
+                issueBook();
+                break;
+
+            case 5:
                 returnBook();
->>>>>>> feature/issue-return
                 break;
 
             case 0:
