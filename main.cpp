@@ -53,6 +53,7 @@ void displayBooks() {
     }
 }
 
+<<<<<<< HEAD
 // Function to search book by ID
 void searchBook() {
   int searchID;
@@ -73,6 +74,50 @@ void searchBook() {
   }
 
   cout << "\nBook not found!\n";
+=======
+// Function to issue a book
+void issueBook() {
+    int id;
+
+    cout << "\nEnter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (b.available) {
+                b.available = false;
+                cout << "Book issued successfully!\n";
+            } else {
+                cout << "Book is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+// Function to return a book
+void returnBook() {
+    int id;
+
+    cout << "\nEnter Book ID to return: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (!b.available) {
+                b.available = true;
+                cout << "Book returned successfully!\n";
+            } else {
+                cout << "Book is already available!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+>>>>>>> feature/issue-return
 }
 
 // Main function
@@ -80,10 +125,15 @@ int main() {
     int choice;
 
     do {
-        cout << "\n===== LIBRARY MANAGER =====\n";
+        cout << "\n===== LIBRARY MANAGER - ISSUE RETURN =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+<<<<<<< HEAD
         cout << "3. Search Book by ID\n";
+=======
+        cout << "3. Issue Book\n";
+        cout << "4. Return Book\n";
+>>>>>>> feature/issue-return
         cout << "0. Exit\n";
 
         cout << "\nEnter Choice: ";
@@ -99,7 +149,15 @@ int main() {
                 break;
 
             case 3:
+<<<<<<< HEAD
                 searchBook();
+=======
+                issueBook();
+                break;
+
+            case 4:
+                returnBook();
+>>>>>>> feature/issue-return
                 break;
 
             case 0:
