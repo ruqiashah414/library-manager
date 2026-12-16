@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -12,6 +13,7 @@ struct Book {
 
 vector<Book> books;
 
+// Function to add a book
 void addBook() {
     Book b;
 
@@ -32,11 +34,14 @@ void addBook() {
     cout << "\nBook added successfully!\n";
 }
 
+// Function to display all books
 void displayBooks() {
     if (books.empty()) {
         cout << "\nNo books available.\n";
         return;
     }
+
+    cout << "\n===== ALL BOOKS =====\n";
 
     for (const Book& b : books) {
         cout << "\nID: " << b.id;
@@ -48,6 +53,73 @@ void displayBooks() {
     }
 }
 
+// Function to search book by ID
+void searchBook() {
+    int id;
+
+    cout << "\nEnter Book ID to search: ";
+    cin >> id;
+
+    for (const Book& b : books) {
+        if (b.id == id) {
+            cout << "\n===== BOOK FOUND =====\n";
+            cout << "ID: " << b.id << endl;
+            cout << "Title: " << b.title << endl;
+            cout << "Author: " << b.author << endl;
+            cout << "Availability: "
+                 << (b.available ? "Available" : "Issued") << endl;
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+// Function to issue a book
+void issueBook() {
+    int id;
+
+    cout << "\nEnter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (b.available) {
+                b.available = false;
+                cout << "Book issued successfully!\n";
+            } else {
+                cout << "Book is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+// Function to return a book
+void returnBook() {
+    int id;
+
+    cout << "\nEnter Book ID to return: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (!b.available) {
+                b.available = true;
+                cout << "Book returned successfully!\n";
+            } else {
+                cout << "Book is already available!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "Book not found!\n";
+}
+
+// Main function
 int main() {
     int choice;
 
@@ -55,9 +127,12 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+        cout << "3. Search Book by ID\n";
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
         cout << "0. Exit\n";
 
-        cout << "Enter Choice: ";
+        cout << "\nEnter Choice: ";
         cin >> choice;
 
         switch (choice) {
@@ -69,12 +144,24 @@ int main() {
                 displayBooks();
                 break;
 
+            case 3:
+                searchBook();
+                break;
+
+            case 4:
+                issueBook();
+                break;
+
+            case 5:
+                returnBook();
+                break;
+
             case 0:
-                cout << "Exiting...\n";
+                cout << "\nExiting Library Manager...\n";
                 break;
 
             default:
-                cout << "Invalid choice!\n";
+                cout << "\nInvalid choice!\n";
         }
 
     } while (choice != 0);
