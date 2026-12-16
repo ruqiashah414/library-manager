@@ -1,3 +1,4 @@
+
 #include <iostream>
 #include <vector>
 #include <string>
@@ -12,6 +13,7 @@ struct Book {
 
 vector<Book> books;
 
+// Function to add a book
 void addBook() {
     Book b;
 
@@ -32,11 +34,14 @@ void addBook() {
     cout << "\nBook added successfully!\n";
 }
 
+// Function to display all books
 void displayBooks() {
     if (books.empty()) {
         cout << "\nNo books available.\n";
         return;
     }
+
+    cout << "\n===== ALL BOOKS =====\n";
 
     for (const Book& b : books) {
         cout << "\nID: " << b.id;
@@ -48,6 +53,7 @@ void displayBooks() {
     }
 }
 
+// Main function
 int main() {
     int choice;
 
@@ -57,7 +63,7 @@ int main() {
         cout << "2. Display All Books\n";
         cout << "0. Exit\n";
 
-        cout << "Enter Choice: ";
+        cout << "\nEnter Choice: ";
         cin >> choice;
 
         switch (choice) {
@@ -70,11 +76,11 @@ int main() {
                 break;
 
             case 0:
-                cout << "Exiting...\n";
+                cout << "\nExiting Library Manager...\n";
                 break;
 
             default:
-                cout << "Invalid choice!\n";
+                cout << "\nInvalid choice!\n";
         }
 
     } while (choice != 0);
